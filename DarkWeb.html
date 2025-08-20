@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dark web, el lado oscuro del internet — Diapositivas</title>
+
+    <!-- Tailwind CDN y fuente Kanit (estilo IUE) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --iue-blue: #154361;
+        --iue-orange: #ec6608;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        font-family: "Kanit", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu,
+          Cantarell, "Helvetica Neue", Arial, sans-serif;
+        background: #f8fafc;
+        color: #334155;
+        overflow: hidden; /* sin scroll */
+      }
+      .slide {
+        flex: 0 0 100%; /* <- en lugar de solo min-width */
+        height: 100%;
+        min-width: 100%;
+        height: 100%;
+      }
+      .iue-blue-text {
+        color: var(--iue-blue);
+      }
+      .iue-orange-text {
+        color: var(--iue-orange);
+      }
+      .iue-blue-bg {
+        background: var(--iue-blue);
+      }
+      .iue-orange-bg {
+        background: var(--iue-orange);
+      }
+
+      /* Header dinámico de títulos prev/actual/sig */
+      #titleBar {
+        letter-spacing: 0.2px;
+      }
+      .title-ghost {
+        opacity: 0.35;
+        filter: blur(0.2px);
+      }
+      .title-current {
+        opacity: 1;
+      }
+
+      /* Botones flecha */
+      .nav-btn {
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+      }
+      .nav-btn[disabled] {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      /* Transición del deck */
+      #deck {
+        transition: transform 0.5s ease-in-out;
+        will-change: transform;
+      }
+
+      /* Dots */
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 9999px;
+        background: #cbd5e1;
+      }
+      .dot.active {
+        background: var(--iue-orange);
+      }
+    </style>
+  </head>
+
+  <body class="h-full">
+    <!-- Header dinámico con prev / actual / siguiente -->
+    <header
+      class="fixed top-0 left-0 right-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200"
+    >
+      <div class="max-w-6xl mx-auto px-4">
+        <div
+          id="titleBar"
+          class="flex items-center justify-between gap-2 py-3 select-none"
+        >
+          <div
+            id="titlePrev"
+            class="hidden md:block title-ghost text-xs md:text-sm truncate"
+          >
+            —
+          </div>
+          <div
+            id="titleCurrent"
+            class="title-current text-sm md:text-lg font-extrabold iue-blue-text text-center flex-1 truncate"
+          >
+            —
+          </div>
+          <div
+            id="titleNext"
+            class="hidden md:block title-ghost text-xs md:text-sm text-right truncate"
+          >
+            —
+          </div>
+        </div>
+        <div class="w-full h-1.5 bg-slate-200 rounded mb-2">
+          <div
+            id="progressBar"
+            class="h-1.5 rounded iue-orange-bg transition-all duration-500"
+            style="width: 0%"
+          ></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenedor de diapositivas -->
+    <main id="deck" class="h-full w-full flex pt-16">
+      <!-- 1 · Título / Hook -->
+      <section
+        class="slide flex items-center justify-center px-6"
+        data-title="Inicio"
+      >
+        <div class="max-w-4xl mx-auto text-center">
+          <img
+            src="https://www.iue.edu.co/wp-content/uploads/2022/05/institucion-universitaria-envigado-iue-logo.svg"
+            alt="IUE"
+            class="h-20 mx-auto mb-6"
+          />
+          <h1 class="text-4xl md:text-6xl font-black iue-blue-text mb-4">
+            Dark web: el lado oscuro del internet
+          </h1>
+          <p class="text-base md:text-lg text-slate-600">
+            20 minutos para entender lo invisible… y por qué
+            <span class="iue-orange-text font-semibold">sí te afecta</span>.
+          </p>
+
+          <div
+            class="mt-10 bg-white rounded-2xl shadow p-6 md:p-8 border border-slate-200"
+          >
+            <p class="text-xl md:text-2xl font-bold leading-snug">
+              «En internet hay un lugar donde casi nadie entra. Allí, la red se
+              fragmenta y aparece otra realidad… otra puerta, una que hoy vamos
+              a entreabrir.»
+            </p>
+            <p class="text-xs text-slate-500 mt-3">
+              Usa ← → o desliza para avanzar.
+            </p>
+          </div>
+
+          <div class="mt-8 text-slate-600">
+            <p class="font-semibold">Fabian Camilo Chavarria Navarro — IUE</p>
+            <p class="text-sm">
+              Semillero de Seguridad de la Información · Medellín, Colombia
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 · Capas del internet (Iceberg con ejemplos y AlphaBay) -->
+      <section
+        class="slide flex items-center justify-center px-6"
+        data-title="Capas del internet"
+      >
+        <div class="max-w-5xl mx-auto text-center">
+          <h2 class="text-3xl md:text-5xl font-extrabold iue-blue-text mb-2">
+            Las capas de internet
+          </h2>
+          <p class="text-slate-600 max-w-3xl mx-auto mb-6">
+            Superficie (indexada), profunda (no indexada) y oscura (servicios
+            ocultos con anonimato).
+          </p>
+
+          <!-- Lienzo Iceberg -->
+          <div
+            class="relative w-full max-w-3xl mx-auto h-[430px] font-sans overflow-hidden rounded-2xl shadow border border-slate-200"
+          >
+            <!-- Agua / cielo -->
+            <div class="absolute inset-0 flex flex-col">
+              <div class="h-[33.33%] bg-sky-100"></div>
+              <div
+                class="h-[66.67%] bg-gradient-to-b from-blue-400 to-blue-600"
+              ></div>
+            </div>
+
+            <!-- ICEBERG + etiquetas -->
+            <div class="relative w-full h-full">
+              <!-- Surface Web -->
+              <div
+                class="absolute top-[20%] left-1/2 -translate-x-1/2 w-[45%] h-[15%]"
+                style="
+                  clip-path: polygon(
+                    50% 0%,
+                    100% 80%,
+                    80% 100%,
+                    20% 100%,
+                    0% 80%
+                  );
+                "
+              >
+                <div
+                  class="w-full h-full bg-white flex flex-col items-center justify-center text-center p-1"
+                >
+                  <p class="font-bold text-sm md:text-base text-[#154361]">
+                    Surface Web
+                  </p>
+                  <p class="font-black text-base md:text-lg text-[#154361]">
+                    ~5%
+                  </p>
+                </div>
+              </div>
+
+              <!-- Línea de agua -->
+              <div
+                class="absolute top-[33.33%] left-0 w-full h-1 bg-white/30 backdrop-blur-sm z-10"
+              ></div>
+
+              <!-- Deep Web -->
+              <div
+                class="absolute top-[34%] left-1/2 -translate-x-1/2 w-[90%] h-[60%]"
+                style="
+                  clip-path: polygon(
+                    20% 0,
+                    80% 0,
+                    100% 20%,
+                    90% 100%,
+                    10% 100%,
+                    0 20%
+                  );
+                "
+              >
+                <div
+                  class="w-full h-full bg-blue-200/90 flex flex-col items-center justify-center text-center p-4"
+                >
+                  <p class="font-bold text-xl md:text-2xl text-gray-800">
+                    Deep Web
+                  </p>
+                  <p class="font-black text-2xl md:text-3xl text-gray-800">
+                    ~95%
+                  </p>
+                </div>
+              </div>
+
+              <!-- Dark Web (dentro de Deep) -->
+              <div class="absolute bottom-[15%] left-1/2 -translate-x-1/2 z-20">
+                <div
+                  class="bg-[#EC6608] text-white px-3 py-1.5 md:px-4 md:py-2 rounded-md shadow-lg text-center animate-pulse"
+                >
+                  <p class="font-bold text-xs md:text-sm">Dark Web</p>
+                  <p class="font-black text-sm md:text-base">&lt;0.01%</p>
+                </div>
+              </div>
+
+              <!-- Etiquetas de ejemplos -->
+              <!-- Surface examples -->
+              <div
+                class="absolute top-[8%] left-[8%] bg-white/95 border border-slate-200 rounded-lg shadow p-2 text-left"
+              >
+                <p class="text-[11px] md:text-xs font-semibold text-[#154361]">
+                  Ejemplos (Surface)
+                </p>
+                <ul
+                  class="text-[11px] md:text-xs text-slate-600 list-disc list-inside"
+                >
+                  <li>Google, Wikipedia</li>
+                  <li>Medios, redes sociales</li>
+                </ul>
+              </div>
+
+              <!-- Deep examples -->
+              <div
+                class="absolute top-[55%] right-[6%] bg-white/95 border border-slate-200 rounded-lg shadow p-2 text-left"
+              >
+                <p class="text-[11px] md:text-xs font-semibold text-[#154361]">
+                  Ejemplos (Deep)
+                </p>
+                <ul
+                  class="text-[11px] md:text-xs text-slate-600 list-disc list-inside"
+                >
+                  <li>Bancos / Intranets</li>
+                  <li>Correos, nubes privadas</li>
+                  <li>Bases de datos académicas</li>
+                </ul>
+              </div>
+
+              <!-- Dark example: AlphaBay -->
+              <div
+                class="absolute bottom-[8%] left-[10%] bg-[#EC6608]/95 text-white rounded-lg shadow p-2 text-left"
+              >
+                <p class="text-[11px] md:text-xs font-semibold">
+                  Ejemplo (Dark)
+                </p>
+                <ul
+                  class="text-[11px] md:text-xs text-white/90 list-disc list-inside"
+                >
+                  <li><strong>AlphaBay</strong> (2014–2017)</li>
+                  <li>Pagos cripto, reputación</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-500 mt-4">
+            AlphaBay llegó a procesar ≈
+            <span class="font-semibold">$600k–$800k</span> diarios en
+            transacciones antes de su caída (2017).
+            <span class="italic">Fuente: DOJ/FBI y análisis públicos.</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- 3 · Por qué existe (Tor / origen) -->
+      <section
+        class="slide flex items-center justify-center px-6"
+        data-title="¿Por qué existe?"
+      >
+        <div class="max-w-4xl mx-auto text-center">
+          <h2 class="text-3xl md:text-5xl font-extrabold iue-blue-text mb-6">
+            ¿Por qué existe?
+          </h2>
+          <p class="text-slate-600 max-w-3xl mx-auto mb-8">
+            Nació para proteger la privacidad y evitar la censura. Luego, otros
+            la usaron para fines muy distintos.
+          </p>
+          <div class="mt-10 relative w-full max-w-5xl mx-auto">
+            <div class="flex justify-between items-center relative z-10">
+              <!-- Punto 1 -->
+              <div class="flex flex-col items-center w-1/4">
+                <div
+                  class="w-16 h-16 flex items-center justify-center rounded-full border-4 border-[var(--iue-blue)] bg-white shadow-lg font-bold text-[var(--iue-blue)]"
+                >
+                  1990s
+                </div>
+                <div class="mt-3 text-center">
+                  <p class="font-bold iue-blue-text">Onion Routing</p>
+                  <p class="text-xs text-slate-600">
+                    Proyecto militar de la Marina de EE. UU.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Punto 2 -->
+              <div class="flex flex-col items-center w-1/4">
+                <div
+                  class="w-16 h-16 flex items-center justify-center rounded-full border-4 border-[var(--iue-orange)] bg-white shadow-lg font-bold text-[var(--iue-orange)]"
+                >
+                  2002
+                </div>
+                <div class="mt-3 text-center">
+                  <p class="font-bold iue-orange-text">Tor público</p>
+                  <p class="text-xs text-slate-600">Lanzamiento open source.</p>
+                </div>
+              </div>
+
+              <!-- Punto 3 -->
+              <div class="flex flex-col items-center w-1/4">
+                <div
+                  class="w-16 h-16 flex items-center justify-center rounded-full border-4 border-[var(--iue-blue)] bg-white shadow-lg font-bold text-[var(--iue-blue)]"
+                >
+                  2004
+                </div>
+                <div class="mt-3 text-center">
+                  <p class="font-bold iue-blue-text">Tor Project</p>
+                  <p class="text-xs text-slate-600">
+                    Se formaliza como fundación.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Punto 4 -->
+              <div class="flex flex-col items-center w-1/4">
+                <div
+                  class="w-16 h-16 flex items-center justify-center rounded-full border-4 border-[var(--iue-orange)] bg-white shadow-lg font-bold text-[var(--iue-orange)]"
+                >
+                  2008–10
+                </div>
+                <div class="mt-3 text-center">
+                  <p class="font-bold iue-orange-text">Servicios .onion</p>
+                  <p class="text-xs text-slate-600">Nace la dark web.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Línea ondulada -->
+            <svg
+              class="absolute top-7 left-0 w-full h-20 -z-0"
+              preserveAspectRatio="none"
+              viewBox="0 0 100 20"
+            >
+              <path
+                d="M0 10 Q 12.5 0, 25 10 T 50 10 T 75 10 T 100 10"
+                fill="transparent"
+                stroke="#154361"
+                stroke-width="2"
+              />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 · Arquitectura del anonimato (Tor) -->
+      <section
+        class="slide flex items-center justify-center px-6"
+        data-title="Arquitectura del anonimato"
+      >
+        <div class="max-w-5xl mx-auto">
+          <h2
+            class="text-3xl md:text-5xl font-extrabold iue-blue-text text-center mb-6"
+          >
+            Arquitectura del anonimato
+          </h2>
+          <p class="text-slate-600 text-center max-w-3xl mx-auto mb-8">
+            Cómo un circuito Tor oculta origen y destino.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-4 text-center">
+            <div class="bg-white rounded-xl shadow p-5 border">
+              <div class="text-5xl mb-2">💻</div>
+              <p class="font-semibold">Tú</p>
+              <p class="text-xs text-slate-500">IP real</p>
+            </div>
+            <div class="bg-white rounded-xl shadow p-5 border">
+              <div class="text-5xl mb-2">🛡️</div>
+              <p class="font-semibold">Entrada</p>
+              <p class="text-xs text-slate-500">Ve tu IP</p>
+            </div>
+            <div class="bg-white rounded-xl shadow p-5 border">
+              <div class="text-5xl mb-2">🌐</div>
+              <p class="font-semibold">Intermedio</p>
+              <p class="text-xs text-slate-500">No ve origen/destino</p>
+            </div>
+            <div class="bg-white rounded-xl shadow p-5 border">
+              <div class="text-5xl mb-2">📤</div>
+              <p class="font-semibold">Salida</p>
+              <p class="text-xs text-slate-500">Ve destino</p>
+            </div>
+            <div class="bg-white rounded-xl shadow p-5 border">
+              <div class="text-5xl mb-2">🌍</div>
+              <p class="font-semibold">Sitio</p>
+              <p class="text-xs text-slate-500">Ve la IP del nodo</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 mt-6 text-center">
+            Conecta con AlphaBay: reputación, pagos en cripto y «servicio al
+            cliente»… en la sombra.
+          </p>
+        </div>
+      </section>
+
+      <!-- 5 · Usos positivos -->
+      <section
+        class="slide flex items-center justify-center px-6"
+        data-title="El lado útil"
+      >
+        <div class="max-w-5xl mx-auto">
+          <h2
+            class="text-3xl md:text-5xl font-extrabold iue-blue-text text-center mb-6"
+          >
+            El lado útil
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div class="bg-white rounded-xl shadow p-5 border text-center">
+              <div class="text-5xl mb-3">📢</div>
+              <h3 class="font-bold iue-blue-text">Activismo</h3>
+              <p class="text-sm text-slate-600">
+                Organización segura en contextos de censura.
+              </p>
+            </div>
+            <div class="bg-white rounded-xl shadow p-5 border text-center">
+              <div class="text-5xl mb-3">📰</div>
+              <h3 class="font-bold iue-blue-text">Periodismo</h3>
+              <p class="text-sm text-slate-600">Plataformas como SecureDrop.</p>
+            </div>
+            <div class="bg-white rounded-xl shadow p-5 border text-center">
+              <div class="text-5xl mb-3">🚫</div>
+              <h3 class="font-bold iue-blue-text">Anticensura</h3>
+              <p class="text-sm text-slate-600">
+                Acceso a noticias bloqueadas.
+              </p>
+            </div>
+            <div class="bg-white rounded-xl shadow p-5 border text-center">
+              <div class="text-5xl mb-3">🔒</div>
+              <h3 class="font-bold iue-blue-text">Privacidad</h3>
+              <p class="text-sm text-slate-600">
+                Investigar temas sensibles sin rastreo.
+              </p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 mt-6 text-center">
+            Contrapunto narrativo: lo mismo que protege, también oculta delitos.
+          </p>
+        </div>
+      </section>
+
+      <!-- 6 · Economía ilícita / Catálogo -->
+      <section
+        class="slide flex items-center justify-center px-6"
+        data-title="Mercados ocultos"
+      >
+        <div class="max-w-5xl mx-auto">
+          <h2
+            class="text-3xl md:text-5xl font-extrabold iue-blue-text text-center mb-6"
+          >
+            Mercados ocultos
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white rounded-xl shadow p-5 border">
+              <h3 class="font-bold iue-blue-text mb-2">Qué se compra</h3>
+              <ul
+                class="list-disc list-inside text-slate-700 space-y-1 text-sm"
+              >
+                <li>Narcóticos</li>
+                <li>Datos robados</li>
+                <li>Documentos falsos</li>
+                <li>Malware y herramientas</li>
+              </ul>
+            </div>
+            <div class="bg-white rounded-xl shadow p-5 border">
+              <h3 class="font-bold iue-blue-text mb-2">Cómo funciona</h3>
+              <ul
+                class="list-disc list-inside text-slate-700 space-y-1 text-sm"
+              >
+                <li>Criptomonedas</li>
+                <li>Sistema de reputación</li>
+                <li>Garantías y escrow</li>
+                <li>OpSec (y sus fallos)</li>
+              </ul>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 mt-6 text-center">
+            Aquí amplías AlphaBay como «Amazon del crimen» y preparas su caída.
+          </p>
+          <!-- Gráfica ingresos de mercados (Chainalysis) -->
+          <div class="mt-8 bg-white rounded-xl shadow p-5 border">
+            <h3 class="font-bold iue-blue-text mb-2">
+              Ingresos anuales de mercados (USD)
+            </h3>
+            <canvas id="dmRevenueChart" height="120"></canvas>
+            <p class="text-[11px] text-slate-500 mt-2">
+              2021 ≈ <strong>$3.1B</strong>, 2022 ≈
+              <strong>$1.5B</strong> (caída tras cierre de Hydra). Fuente:
+              Chainalysis.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7 · AlphaBay: ascenso -->
+      <section
+        class="slide flex items-center justify-center px-6"
+        data-title="AlphaBay: ascenso"
+      >
+        <div class="max-w-4xl mx-auto text-center">
+          <h2 class="text-3xl md:text-5xl font-extrabold iue-orange-text mb-6">
+            AlphaBay: ascenso
+          </h2>
+          <p class="text-slate-600 max-w-3xl mx-auto">
+            Fundado en 2014. Crece rápido. Cientos de miles de dólares al día.
+            Reputación y catálogo masivo.
+          </p>
+          <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white rounded-xl shadow p-5 border text-center">
+              <p class="text-sm text-slate-500">Usuarios</p>
+              <p class="text-3xl font-extrabold iue-orange-text">400,000+</p>
+            </div>
+            <div class="bg-white rounded-xl shadow p-5 border text-center">
+              <p class="text-sm text-slate-500">Listings</p>
+              <p class="text-3xl font-extrabold iue-orange-text">~369,000</p>
+            </div>
+            <div class="bg-white rounded-xl shadow p-5 border text-center">
+              <p class="text-sm text-slate-500">Volumen diario</p>
+              <p class="text-3xl font-extrabold iue-orange-text">$600k–$800k</p>
+            </div>
+          </div>
+
+          <div class="mt-6 bg-white rounded-xl shadow p-5 border">
+            <h3 class="font-bold iue-blue-text mb-2">
+              AlphaBay vs. Silk Road (tamaño relativo)
+            </h3>
+            <canvas id="abVsSrChart" height="110"></canvas>
+            <p class="text-[11px] text-slate-500 mt-2">
+              En 2017 AlphaBay ≈ 10× Silk Road en actividad/listings. Fuentes:
+              FBI/DOJ, reportes técnicos.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8 · Error humano -->
+      <section
+        class="slide flex items-center justify-center px-6"
+        data-title="El error humano"
+      >
+        <div class="max-w-4xl mx-auto text-center">
+          <h2 class="text-3xl md:text-5xl font-extrabold iue-orange-text mb-6">
+            El error humano
+          </h2>
+          <p class="text-slate-600 max-w-3xl mx-auto">
+            Un correo personal en un foro temprano. Ese hilo lleva a una
+            investigación internacional.
+          </p>
+        </div>
+      </section>
+
+      <!-- 9 · Operación Bayonet -->
+      <section
+        class="slide flex items-center justify-center px-6"
+        data-title="Operación Bayonet"
+      >
+        <div class="max-w-4xl mx-auto text-center">
+          <h2 class="text-3xl md:text-5xl font-extrabold iue-orange-text mb-6">
+            Operación Bayonet
+          </h2>
+          <p class="text-slate-600 max-w-3xl mx-auto">
+            FBI, Europol y policía holandesa. AlphaBay cae; Hansa ya estaba
+            controlado. Migración masiva a una trampa legal.
+          </p>
+          <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white rounded-xl shadow p-5 border text-center">
+              <p class="text-sm text-slate-500">
+                Direcciones compartidas (Hansa → Europol)
+              </p>
+              <p class="text-2xl font-extrabold iue-blue-text">~10,000</p>
+            </div>
+            <div class="bg-white rounded-xl shadow p-5 border text-center">
+              <p class="text-sm text-slate-500">
+                Usuarios bajo control (Hansa)
+              </p>
+              <p class="text-2xl font-extrabold iue-blue-text">~420,000</p>
+            </div>
+            <div class="bg-white rounded-xl shadow p-5 border text-center">
+              <p class="text-sm text-slate-500">Transacciones (27 días)</p>
+              <p class="text-2xl font-extrabold iue-blue-text">~27,000</p>
+            </div>
+          </div>
+
+          <div class="mt-6 bg-white rounded-xl shadow p-5 border">
+            <h3 class="font-bold iue-blue-text mb-2">
+              Operación Bayonet (AlphaBay + Hansa)
+            </h3>
+            <canvas id="bayonetChart" height="110"></canvas>
+            <p class="text-[11px] text-slate-500 mt-2">
+              Coordinación FBI/DEA + Policía Holandesa + Europol (julio 2017).
+              Fuentes: DOJ, FBI, Europol, Wired.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10 · Después de la caída -->
+      <section
+        class="slide flex items-center justify-center px-6"
+        data-title="Tras la caída"
+      >
+        <div class="max-w-4xl mx-auto text-center">
+          <h2 class="text-3xl md:text-5xl font-extrabold iue-blue-text mb-6">
+            Tras la caída
+          </h2>
+          <p class="text-slate-600 max-w-3xl mx-auto">
+            AlphaBay se apaga, pero surgen otros. La hidra digital sigue viva.
+          </p>
+        </div>
+      </section>
+
+      <!-- 11 · Ética y riesgos -->
+      <section
+        class="slide flex items-center justify-center px-6"
+        data-title="Ética y riesgos"
+      >
+        <div class="max-w-5xl mx-auto">
+          <h2
+            class="text-3xl md:text-5xl font-extrabold iue-blue-text text-center mb-6"
+          >
+            Ética y riesgos
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white rounded-xl shadow p-5 border">
+              <h3 class="font-bold iue-blue-text mb-2">
+                Para el usuario común
+              </h3>
+              <ul
+                class="list-disc list-inside text-slate-700 space-y-1 text-sm"
+              >
+                <li>Malware y estafas</li>
+                <li>Contenido extremo</li>
+                <li>Consecuencias legales</li>
+              </ul>
+            </div>
+            <div class="bg-white rounded-xl shadow p-5 border">
+              <h3 class="font-bold iue-blue-text mb-2">El dilema</h3>
+              <p class="text-sm text-slate-700">
+                Privacidad vs seguridad. La herramienta es neutral; las personas
+                no.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12 · Cierre -->
+      <section
+        class="slide flex items-center justify-center px-6"
+        data-title="Cierre"
+      >
+        <div class="max-w-3xl mx-auto text-center">
+          <h2 class="text-3xl md:text-5xl font-extrabold iue-blue-text mb-6">
+            Cierre
+          </h2>
+          <p class="text-xl text-slate-700">
+            Internet es más grande de lo que ves. La oscuridad digital existe,
+            influye y nos toca. No se trata de miedo: se trata de entenderla.
+          </p>
+          <p class="text-sm text-slate-500 mt-3">
+            ¿Debemos tener derecho a un anonimato total? Piénsalo.
+          </p>
+        </div>
+      </section>
+
+      <!-- 13 · Bibliografía -->
+      <section
+        class="slide flex items-center justify-center px-6"
+        data-title="Bibliografía"
+      >
+        <div class="max-w-4xl mx-auto text-left">
+          <h2 class="text-3xl md:text-5xl font-extrabold iue-blue-text mb-6">
+            Referencias & Recursos
+          </h2>
+
+          <ul class="list-disc list-inside text-sm text-slate-700 space-y-2">
+            <li>
+              <strong>Justicia EE. UU.:</strong> Anuncio del cierre de AlphaBay,
+              arresto de Cazes, activos incautados.
+              :contentReference[oaicite:1]{index=1}
+            </li>
+            <li>
+              <strong>FBI:</strong> Confiscación de servidores, alcance global
+              del mercado, datos clave. :contentReference[oaicite:2]{index=2}
+            </li>
+            <li>
+              <strong>Europol / Wired:</strong> Detalles de la Operación
+              Bayonet, redirección de usuarios a Hansa y recopilación de datos.
+              :contentReference[oaicite:3]{index=3}
+            </li>
+            <li>
+              <strong>Chainalysis:</strong> Ingresos de mercados darknet 2021
+              (~$3.1 B), 2022 (~$1.5 B), 2023 (~$1.7 B).
+              :contentReference[oaicite:4]{index=4}
+            </li>
+            <li>
+              <strong>DarkOwl Archive:</strong> Estimación de $600k–$800k/día en
+              ventas en AlphaBay (300k anuncios, 40k vendedores).
+              :contentReference[oaicite:5]{index=5}
+            </li>
+            <li>
+              <strong>Wikipedia – AlphaBay:</strong> Datos generales: periodo
+              2014–2017, usuarios 400k+, ingresos totales estimados $23 M.
+              :contentReference[oaicite:6]{index=6}
+            </li>
+            <li>
+              <strong>Chainalysis 2025 Report:</strong> Datos de caída general
+              de ingresos ilícitos en cripto (2024 ~$40.9 B).
+              :contentReference[oaicite:7]{index=7}
+            </li>
+            <li>
+              <strong>Wired – Hydra Market:</strong> Cierre del mercado ruso
+              Hydra, $5 B en transacciones desde 2015.
+              :contentReference[oaicite:8]{index=8}
+            </li>
+            <li>
+              <strong>Chainalysis – Geografía 2021:</strong> Reporte sobre
+              ingresos darknet totales 2020 ($1.7 B), con predominio de Hydra.
+              :contentReference[oaicite:9]{index=9}
+            </li>
+            <li>
+              <strong>Chainalysis – Resiliencia tras cierres:</strong> Dinámica
+              colectiva de mercados y desplazamientos rápidos de usuarios.
+              :contentReference[oaicite:10]{index=10}
+            </li>
+            <li>
+              <strong>Video YouTube:</strong> La CAÍDA del Mayor Capo de la DARK
+              WEB: Alphabay.
+              <a
+                href="https://www.youtube.com/watch?v=FpJMi_z9VyY&t=6s"
+                class="iue-orange-text hover:underline"
+                target="_blank"
+                >Ver video</a
+              >
+            </li>
+          </ul>
+
+          <p class="text-[13px] text-slate-500 italic mt-4">
+            Notas: citas basadas en reportes públicos, análisis de blockchain y
+            cobertura periodística. Los ingresos son estimaciones según datos
+            disponibles y pueden variar por metodologías o fuentes.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Controles de navegación -->
+    <button
+      id="prevBtn"
+      aria-label="Anterior"
+      class="nav-btn fixed left-3 md:left-6 top-1/2 -translate-y-1/2 z-40 rounded-full p-3 md:p-4 bg-white border border-slate-200 hover:bg-slate-50"
+    >
+      <span class="sr-only">Anterior</span>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-6 w-6 text-slate-700"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M15 19l-7-7 7-7"
+        />
+      </svg>
+    </button>
+
+    <button
+      id="nextBtn"
+      aria-label="Siguiente"
+      class="nav-btn fixed right-3 md:right-6 top-1/2 -translate-y-1/2 z-40 rounded-full p-3 md:p-4 bg-white border border-slate-200 hover:bg-slate-50"
+    >
+      <span class="sr-only">Siguiente</span>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-6 w-6 text-slate-700"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M9 5l7 7-7 7"
+        />
+      </svg>
+    </button>
+
+    <!-- Dots -->
+    <div
+      id="dots"
+      class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 flex items-center gap-2"
+    ></div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+      // --------- Estado / refs ---------
+      const deck = document.getElementById("deck");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const dots = document.getElementById("dots");
+      const titlePrev = document.getElementById("titlePrev");
+      const titleCurrent = document.getElementById("titleCurrent");
+      const titleNext = document.getElementById("titleNext");
+      const progressBar = document.getElementById("progressBar");
+
+      let slides = [];
+      let index = 0;
+
+      // --------- Utilidades ----------
+      function slugify(s) {
+        return (s || "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^\w\s-]/g, "")
+          .trim()
+          .replace(/\s+/g, "-");
+      }
+
+      function getTitle(slide, i) {
+        const data = slide.getAttribute("data-title");
+        if (data && data.trim()) return data.trim();
+        const h = slide.querySelector("h1, h2, h3");
+        if (h && h.textContent.trim()) return h.textContent.trim();
+        return "Sección " + (i + 1);
+      }
+
+      // --------- Construir / Reconstruir ----------
+      function buildSlides() {
+        slides = Array.from(deck.querySelectorAll(".slide"));
+        // Asegura ids únicos (útil para hash #bibliografia)
+        slides.forEach((s, i) => {
+          if (!s.id) s.id = slugify(getTitle(s, i)) || "slide-" + (i + 1);
+        });
+      }
+
+      function buildDots() {
+        dots.innerHTML = "";
+        slides.forEach((_, i) => {
+          const dot = document.createElement("button");
+          dot.className = "dot";
+          dot.setAttribute("aria-label", `Ir a la diapositiva ${i + 1}`);
+          dot.addEventListener("click", () => goTo(i));
+          dots.appendChild(dot);
+        });
+      }
+
+      // --------- Header / UI ----------
+      function updateHeader() {
+        const prevTitle =
+          index > 0 ? getTitle(slides[index - 1], index - 1) : "";
+        const currTitle = getTitle(slides[index], index);
+        const nextTitle =
+          index < slides.length - 1
+            ? getTitle(slides[index + 1], index + 1)
+            : "";
+
+        titlePrev.textContent = prevTitle || "—";
+        titleCurrent.textContent = currTitle;
+        titleNext.textContent = nextTitle || "—";
+
+        titlePrev.style.visibility = prevTitle ? "visible" : "hidden";
+        titleNext.style.visibility = nextTitle ? "visible" : "hidden";
+      }
+
+      function updateUI() {
+        deck.style.transform = `translateX(-${index * 100}%)`;
+
+        // dots + aria
+        Array.from(dots.children).forEach((d, i) => {
+          const active = i === index;
+          d.classList.toggle("active", active);
+          if (active) d.setAttribute("aria-current", "true");
+          else d.removeAttribute("aria-current");
+        });
+
+        // progreso + flechas
+        progressBar.style.width = ((index + 1) / slides.length) * 100 + "%";
+        prevBtn.disabled = index === 0;
+        nextBtn.disabled = index === slides.length - 1;
+
+        // hash en URL (para deep-link)
+        const n = index + 1;
+        const id = slides[index]?.id || n;
+        history.replaceState(null, "", "#" + id);
+
+        updateHeader();
+      }
+
+      function goTo(i) {
+        if (i < 0 || i >= slides.length) return;
+        index = i;
+        updateUI();
+      }
+      function next() {
+        goTo(index + 1);
+      }
+      function prev() {
+        goTo(index - 1);
+      }
+
+      // --------- Controles ----------
+      nextBtn.addEventListener("click", next);
+      prevBtn.addEventListener("click", prev);
+
+      // teclado (incluye barra espaciadora)
+      window.addEventListener(
+        "keydown",
+        (e) => {
+          const keys = [
+            "ArrowRight",
+            "PageDown",
+            "ArrowLeft",
+            "PageUp",
+            "Home",
+            "End",
+            " ",
+          ];
+          if (keys.includes(e.key)) e.preventDefault();
+          if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ")
+            next();
+          if (e.key === "ArrowLeft" || e.key === "PageUp") prev();
+          if (e.key === "Home") goTo(0);
+          if (e.key === "End") goTo(slides.length - 1);
+        },
+        { passive: false }
+      );
+
+      // swipe móvil
+      let touchStartX = 0,
+        touchEndX = 0;
+      window.addEventListener(
+        "touchstart",
+        (e) => {
+          touchStartX = e.changedTouches[0].screenX;
+        },
+        { passive: true }
+      );
+      window.addEventListener(
+        "touchend",
+        (e) => {
+          touchEndX = e.changedTouches[0].screenX;
+          const dx = touchEndX - touchStartX;
+          if (Math.abs(dx) > 40) {
+            dx < 0 ? next() : prev();
+          }
+        },
+        { passive: true }
+      );
+
+      // (opcional) rueda: navegar sin scroll
+      let wheelLock = false;
+      window.addEventListener(
+        "wheel",
+        (e) => {
+          e.preventDefault();
+          if (wheelLock) return;
+          wheelLock = true;
+          setTimeout(() => (wheelLock = false), 420);
+          if (e.deltaY > 0) next();
+          else if (e.deltaY < 0) prev();
+        },
+        { passive: false }
+      );
+
+      // --------- Charts helper (igual que tenías) ----------
+      function readyCharts(cb) {
+        if (window.Chart) cb();
+        else setTimeout(() => readyCharts(cb), 80);
+      }
+
+      // --------- Inicialización (incluye Bibliografía) ----------
+      function initDeck() {
+        buildSlides();
+        buildDots();
+
+        // Abre por hash (#13, #bibliografia, etc.) si existe
+        const h = (location.hash || "").replace(/^#/, "");
+        if (h) {
+          // si es número → 1-based
+          const num = parseInt(h, 10);
+          if (!isNaN(num) && num >= 1 && num <= slides.length) index = num - 1;
+          else {
+            // buscar por id o por data-title slug
+            const byId = slides.findIndex((s) => s.id === h);
+            if (byId >= 0) index = byId;
+            else {
+              const byTitle = slides.findIndex(
+                (s, i) => slugify(getTitle(s, i)) === slugify(h)
+              );
+              if (byTitle >= 0) index = byTitle;
+            }
+          }
+        }
+
+        updateUI();
+
+        // ---- Tus gráficas (se ejecutan una vez DOM listo) ----
+        readyCharts(() => {
+          // Slide 6: Revenue (Chainalysis)
+          const dmCtx = document
+            .getElementById("dmRevenueChart")
+            ?.getContext("2d");
+          if (dmCtx) {
+            new Chart(dmCtx, {
+              type: "bar",
+              data: {
+                labels: ["2021", "2022"],
+                datasets: [
+                  { label: "Ingresos (USD)", data: [3100000000, 1500000000] },
+                ],
+              },
+              options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                  y: {
+                    ticks: {
+                      callback: (v) => "$" + (v / 1e9).toFixed(1) + "B",
+                    },
+                  },
+                },
+              },
+            });
+          }
+
+          // Slide 7: AlphaBay vs Silk Road (relativo)
+          const abCtx = document
+            .getElementById("abVsSrChart")
+            ?.getContext("2d");
+          if (abCtx) {
+            new Chart(abCtx, {
+              type: "bar",
+              data: {
+                labels: ["Silk Road", "AlphaBay"],
+                datasets: [
+                  {
+                    label: "Tamaño relativo (≈actividad/listings)",
+                    data: [1, 10],
+                  },
+                ],
+              },
+              options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+              },
+            });
+          }
+
+          // Slide 9: Bayonet métricas (versión comparativa clara)
+          const byCtx = document
+            .getElementById("bayonetChart")
+            ?.getContext("2d");
+          if (byCtx) {
+            new Chart(byCtx, {
+              type: "bar",
+              data: {
+                labels: [
+                  "Usuarios registrados",
+                  "Direcciones postales",
+                  "Vendedores arrestados",
+                ],
+                datasets: [
+                  {
+                    label: "Operación Bayoneta (julio 2017)",
+                    data: [420000, 10000, 12], // 420k users, 10k addresses, ~12 top vendors
+                    borderWidth: 0,
+                  },
+                ],
+              },
+              options: {
+                indexAxis: "y", // barras horizontales
+                responsive: true,
+                plugins: {
+                  legend: { display: false },
+                  title: {
+                    display: true,
+                    text: "Evidencia y acciones durante el control de Hansa (27 días)",
+                  },
+                  tooltip: {
+                    callbacks: {
+                      label: (ctx) => {
+                        const v = ctx.parsed.x;
+                        // Formato amigable
+                        if (v >= 1000000) return `${(v / 1e6).toFixed(1)} M`;
+                        if (v >= 1000) return `${(v / 1e3).toFixed(0)} k`;
+                        return `${v}`;
+                      },
+                    },
+                  },
+                },
+                scales: {
+                  x: {
+                    grid: { display: true },
+                    ticks: {
+                      callback: (v) => {
+                        if (v >= 1000000) return v / 1e6 + "M";
+                        if (v >= 1000) return v / 1e3 + "k";
+                        return v;
+                      },
+                    },
+                  },
+                  y: { grid: { display: false } },
+                },
+              },
+            });
+          }
+        });
+      }
+
+      // Inicia cuando el DOM esté listo (asegura que “Bibliografía” ya esté en el HTML)
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initDeck);
+      } else {
+        initDeck();
+      }
+    </script>
+  </body>
+</html>
